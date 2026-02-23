@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Hall Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo-container">
+        <div class="logo">JU</div>
+        <div class="hall-title">
+          <h1>MIR MOSHARRAF HOSSAIN HALL</h1>
+          <h3>Jahangirnagar University</h3>
+        </div>
+      </div>
+      <div class="user-controls">
+        <button class="login-btn" onclick="openLoginModal()"><i class="fas fa-sign-in-alt"></i> Login</button>
+        <button class="register-btn" onclick="openRegisterModal()"><i class="fas fa-user-plus"></i> Register</button>
+      </div>
+    </div>
+  </header>
+  <nav>
+    <div class="nav-card" onclick="showSection('home')"><i class="fas fa-home"></i> Home</div>
+    <div class="nav-card" onclick="showSection('about')"><i class="fas fa-info-circle"></i> About</div>
+    <div class="nav-card" onclick="showSection('services')"><i class="fas fa-concierge-bell"></i> Services</div>
+    <div class="nav-card" onclick="showSection('administration')"><i class="fas fa-user-tie"></i> Administration</div>
+    <div class="nav-card" onclick="showSection('paybill')"><i class="fas fa-money-bill-wave"></i> Pay Bill</div>
+    <div class="nav-card" onclick="showSection('room')"><i class="fas fa-bed"></i> Room Allocation</div>
+    <div class="nav-card" onclick="showSection('notice')"><i class="fas fa-clipboard-list"></i> Notice Board</div>
+    <div class="nav-card" onclick="showSection('booking')"><i class="fas fa-calendar-check"></i> Facility Booking</div>
+    <div class="nav-card" onclick="showSection('meal')"><i class="fas fa-utensils"></i> Meal Booking</div>
+    <div class="nav-card" onclick="showSection('events')"><i class="fas fa-calendar-day"></i> Events</div>
+    <div class="nav-card" onclick="showSection('complaint')"><i class="fas fa-exclamation-circle"></i> Complaint Box
+    </div>
+    <div class="nav-card" onclick="showSection('emergency')"><i class="fas fa-phone-alt"></i> Emergency Info</div>
+    <div class="nav-card" onclick="showSection('admin')"><i class="fas fa-tachometer-alt"></i> Admin Dashboard</div>
+  </nav>
+
+  <div class="container">
+    <!-- Home Section -->
+    <section id="home" class="active">
+      <div class="hero"
+        style="background-image: url('images/home.jpeg'); background-size: cover; background-position: center; height: 100vh;">
+      </div>
+      <div class="hero-content">
+        
+        <p class="welcome-subtitle">A Home Away From Home</p>
+        <div class="hero-buttons">
+          <button class="hero-btn primary" onclick="showSection('about')">Explore Our Hall</button>
+          <button class="hero-btn" onclick="openLoginModal()">Student Login</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Latest Announcements</h2>
+        <div class="alert alert-success">
+          <i class="fas fa-bullhorn"></i> <strong>Important:</strong> Semester break begins from next week. All students
+          must vacate rooms by 15th.
+        </div>
+        <div class="alert alert-error">
+          <i class="fas fa-exclamation-triangle"></i> <strong>Notice:</strong> Internet maintenance scheduled for
+          tomorrow from 10 PM to 2 AM.
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <i class="fas fa-users"></i>
+          <h3>450</h3>
+          <p>Current Residents</p>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-bed"></i>
+          <h3>25</h3>
+          <p>Rooms Available</p>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-utensils"></i>
+          <h3>3</h3>
+          <p>Meal Options Today</p>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-calendar"></i>
+          <h3>5</h3>
+          <p>Upcoming Events</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeLoginModal()">&times;</span>
+      <h2>Student Login</h2>
+      <form>
+        <div class="form-group">
+          <label>Student ID:</label>
+          <input type="text" required>
+        </div>
+        <div class="form-group">
+          <label>Password:</label>
+          <input type="password" required>
+        </div>
+        <button type="submit">Login</button>
+      </form>
+      <p style="text-align: center; margin-top: 20px;">
+        <a href="#">Forgot Password?</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeRegisterModal()">&times;</span>
+      <h2>Student Registration</h2>
+      <form>
+        <div class="form-group">
+          <label>Full Name:</label>
+          <input type="text" required>
+        </div>
+        <div class="form-group">
+          <label>Student ID:</label>
+          <input type="text" required>
+        </div>
+        <div class="form-group">
+          <label>Email:</label>
+          <input type="email" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number:</label>
+          <input type="tel" required>
+        </div>
+        <div class="form-group">
+          <label>Password:</label>
+          <input type="password" required>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password:</label>
+          <input type="password" required>
+        </div>
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </div>
+  <section id="about">
+    <div class="hero"
+      style="background-image: url('images/about.jpeg'); background-size: cover; background-position: center; height: 80vh;">
+    </div>
+    <div class="about-content">
+      <p>
+
+        Mir Mosharraf Hossain Hall is a male residential hall of Jahangirnagar University, established in 1991 and named
+        after the famous Bengali novelist Mir Mosharraf Hossain. It is renowned for its butterfly-shaped modernist
+        design by architect Muzharul Islam, considered one of the finest examples of campus architecture in Bangladesh.
+        The hall covers about 2.81 acres with around 490 rooms in two blocks, housing a large number of students. It has
+        been recognized as one of the top ten contemporary buildings in the country. Currently, Md. Mahmudur Rahman
+        serves as the provost, following a legacy of notable hall leadership. The hall holds cultural, architectural,
+        and historical significance for the university.</p>
+      <div class="details">
+        <p><strong>Provost:</strong> Dr. Md. Rahim Uddin</p>
+        <p><strong>Established:</strong> 1991</p>
+        <p><strong>Facilities:</strong> Library, Canteen, Prayer Room, Wi-Fi, Study Room, Sports Ground, Security</p>
+        <p><strong>Location:</strong> Jahangirnagar University, Savar, Dhaka, Bangladesh</p>
+      </div>
+
+      <h3>Hall Gallery</h3>
+      <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; margin: 20px 0;">
+        <div
+          style="width: 200px; height: 200px; background-image: url('images/hall.jpeg'); background-size: cover; background-position: center;">
+        </div>
+        <div
+          style="width: 200px; height: 200px; background-image: url('images/hall-inside.jpeg'); background-size: cover; background-position: center;">
+        </div>
+        <div
+          style="width: 200px; height: 200px; background-image: url('images/hall-field.jpeg'); background-size: cover; background-position: center;">
+        </div>
+      </div>
+    </div>
+  </section>
+  </section>
+  <section id="services">
+    <h2 style="text-align:center; margin-bottom:20px;">OUR SERVICES</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-book-reader"></i></div>
+        <h3>Reading Room</h3>
+        <p>Quiet, well-ventilated study rooms for students.</p>
+        <button>Learn More</button>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-utensils"></i></div>
+        <h3>Canteen</h3>
+        <p>Clean, hygienic canteen with multiple food options.</p>
+        <button>Learn More</button>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-laptop"></i></div>
+        <h3>Study Room</h3>
+        <p>Equipped with computers and Wi-Fi for academic use.</p>
+        <button>Learn More</button>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-futbol"></i></div>
+        <h3>Sports Ground</h3>
+        <p>Large, well-maintained sports ground with lighting.</p>
+        <button>Learn More</button>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-first-aid"></i></div>
+        <h3>Medical Support</h3>
+        <p>Doctor on call and first-aid available for emergencies.</p>
+        <button>Learn More</button>
+      </div>
+      <div class="service-card">
+        <div class="icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Security</h3>
+        <p>24/7 trained security personnel with CCTV monitoring.</p>
+        <button>Learn More</button>
+      </div>
+    </div>
+  </section>
+  </section>
+  <section id="administration">
+    <div class="hero"
+      style="background-image: url('images/hall administation.jpeg'); background-size: cover; background-position: center; height: 400px;">
+    </div>
+
+    <div class="card">
+      <h2><i class="fas fa-user-tie"></i> Hall Administration</h2>
+      <p>Meet our dedicated hall administration team committed to providing excellent service to all residents.</p>
+
+      <div class="admin-profile">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h2><i class="fas fa-crown"></i> Hall Provost</h2>
+          </div>
+          <div class="admin-card-body">
+            <div class="staff-member">
+              <img src="images/provost.jpeg" alt="Provost" class="staff-img">
+              <div class="staff-info">
+                <h3>Dr. Abdur Rahman</h3>
+                <p><strong>Department:</strong> Economics</p>
+                <p><strong>Tenure:</strong> 2022 - Present</p>
+                <p><strong>Education:</strong> PhD in Economics, University of Dhaka</p>
+              </div>
+            </div>
+
+            <div class="contact-info">
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                  <strong>Email:</strong> provost.tagorehall@juniv.edu
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-phone"></i>
+                </div>
+                <div>
+                  <strong>Phone:</strong> +880 17XX-XXXXXX
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                  <strong>Office:</strong> Room 101, Administration Building
+                </div>
+              </div>
+            </div>
+
+            <div class="office-hours">
+              <h3><i class="fas fa-clock"></i> Office Hours</h3>
+              <table class="hours-table">
+                <tr>
+                  <td>Sunday - Thursday</td>
+                  <td>10:00 AM - 4:00 PM</td>
+                </tr>
+                <tr>
+                  <td>Friday</td>
+                  <td>10:00 AM - 1:00 PM</td>
+                </tr>
+                <tr>
+                  <td>Saturday</td>
+                  <td>Closed</td>
+                </tr>
+              </table>
+            </div>
+
+            <button class="admin-btn"><i class="fas fa-calendar-check"></i> Schedule Appointment</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h2><i class="fas fa-users"></i> Administrative Staff</h2>
+          </div>
+          <div class="admin-card-body">
+            <ul class="staff-list">
+              <li class="staff-member">
+                <img src="images/assistant provost.jpeg" alt="Assistant Provost" class="staff-img">
+                <div class="staff-info">
+                  <h3>Dr. Rashed Khan</h3>
+                  <p><strong>Assistant Provost</strong></p>
+                  <p>Department of English</p>
+                  <p>Email: f.ahmed@juniv.edu</p>
+                </div>
+              </li>
+              <li class="staff-member">
+                <img src="images/super intendent.jpeg" alt="Superintendent" class="staff-img">
+                <div class="staff-info">
+                  <h3>Mr. Hasan Ali</h3>
+                  <p><strong>Hall Superintendent</strong></p>
+                  <p>Maintenance & Facilities</p>
+                  <p>Email: super.tagorehall@juniv.edu</p>
+                </div>
+              </li>
+              <li class="staff-member">
+                <img src="images/accountant.jpeg" alt="Accountant" class="staff-img">
+                <div class="staff-info">
+                  <h3>Mr. Rahim Islam</h3>
+                  <p><strong>Hall Accountant</strong></p>
+                  <p>Finance & Billing</p>
+                  <p>Email: accounts.tagorehall@juniv.edu</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>Other Administrative Staff</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Position</th>
+            <th>Contact</th>
+            <th>Office Hours</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ms. Ayesha Khan</td>
+            <td>Office Manager</td>
+            <td>016XXXXXXXX</td>
+            <td>9:00 AM - 5:00 PM</td>
+          </tr>
+          <tr>
+            <td>Mr. Rahim Islam</td>
+            <td>Accountant</td>
+            <td>015XXXXXXXX</td>
+            <td>10:00 AM - 4:00 PM</td>
+          </tr>
+          <tr>
+            <td>Mr. Kamal Hossain</td>
+            <td>IT Support</td>
+            <td>014XXXXXXXX</td>
+            <td>11:00 AM - 3:00 PM</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top: 30px;">Office Hours</h3>
+      <p>The hall administration office is open from 9:00 AM to 5:00 PM, Sunday through Thursday. Friday and Saturday
+        are weekends.</p>
+
+      <h3>Meeting with Administration</h3>
+      <p>Residents can schedule appointments with administration members through the hall office. Emergency matters will
+        be addressed promptly.</p>
+    </div>
+  </section>
+  <section id="paybill" class="active">
+    <div class="card">
+      <h2><i class="fas fa-money-bill-wave"></i> Pay Hall Bill</h2>
+      <form id="billForm">
+        <div class="form-group">
+          <label>Student ID:</label>
+          <input type="text" id="studentId" required>
+        </div>
+        <div class="form-group">
+          <label>Amount (BDT):</label>
+          <input type="number" id="amount" required>
+        </div>
+        <div class="form-group">
+          <label>Payment Method:</label>
+          <select id="method" required>
+            <option value="">Select Method</option>
+            <option>bKash</option>
+            <option>Nagad</option>
+            <option>Rocket</option>
+            <option>Bank Transfer</option>
+          </select>
+        </div>
+        <button type="submit"><i class="fas fa-check"></i> Pay Now</button>
+      </form>
+      <div id="billMsg" class="alert alert-success" style="display: none;"></div>
+
+      <h3>Payment History</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Method</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>15-08-2023</td>
+            <td>2,500 BDT</td>
+            <td>BKash</td>
+            <td>Completed</td>
+          </tr>
+          <tr>
+            <td>15-07-2023</td>
+            <td>2,500 BDT</td>
+            <td>Nagad</td>
+            <td>Completed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section id="room" class="active">
+    <div class="card">
+      <h2><i class="fas fa-bed"></i> Room Allocation</h2>
+
+      <div class="room-form-container">
+        <form id="roomForm">
+          <div class="form-group">
+            <label>Student Name:</label>
+            <input type="text" id="name" required>
+          </div>
+          <div class="form-group">
+            <label>Student ID:</label>
+            <input type="text" id="roomId" required>
+          </div>
+          <div class="form-group">
+            <label>Select Room:</label>
+            <select id="roomSelect" required>
+              <option value="">-- Loading Available Rooms --</option>
+            </select>
+          </div>
+          <button type="submit"><i class="fas fa-check"></i> Allocate Room</button>
+        </form>
+
+        <div style="margin-top: 30px;">
+          <h3><i class="fas fa-list"></i> Room Allocations</h3>
+          <div id="allocationsTable" style="overflow-x: auto;">
+            <p style="color: #999; text-align: center;">Loading room allocations...</p>
+          </div>
+        </div>
+
+        <div class="room-visualization">
+          <h3>Room Availability Overview</h3>
+          <div id="roomStatsContainer">
+            <p style="color: #999; text-align: center;">Loading statistics...</p>
+          </div>
+          <div id="roomListDisplay" style="margin-top: 20px;"></div>
+          <div class="card current-allocation" style="margin-top:20px;">
+            <h3><i class="fas fa-list"></i> Current Allocation</h3>
+            <div style="overflow-x: auto;">
+              <table style="width:100%; border-collapse: collapse;">
+                <thead>
+                  <tr>
+                    <th style="text-align:left; padding:8px; border-bottom:1px solid #ddd;">Room</th>
+                    <th style="text-align:left; padding:8px; border-bottom:1px solid #ddd;">Student Name</th>
+                    <th style="text-align:left; padding:8px; border-bottom:1px solid #ddd;">Student ID</th>
+                    <th style="text-align:left; padding:8px; border-bottom:1px solid #ddd;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="currentAllocationsBody">
+                  <tr>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">101</td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">Single</td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">Rahim Ahmed</td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;"><span style="display:inline-block;padding:6px 10px;background:#ffdede;color:#c33;border-radius:16px;font-weight:600;">Occupied</span></td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;"><button class="action-btn" style="background:#2b8cff;color:#fff;border:none;padding:8px 10px;border-radius:6px;"><i class="fas fa-eye"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">102</td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">Single</td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">-</td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;"><span style="display:inline-block;padding:6px 10px;background:#e8fff0;color:#137a2a;border-radius:16px;font-weight:600;">Available</span></td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;"><button class="action-btn" style="background:#2b8cff;color:#fff;border:none;padding:8px 10px;border-radius:6px;"><i class="fas fa-user-plus"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">103</td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">Double</td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">Sadia Karim, Imran H.</td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;"><span style="display:inline-block;padding:6px 10px;background:#ffdede;color:#c33;border-radius:16px;font-weight:600;">Occupied</span></td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;"><button class="action-btn" style="background:#2b8cff;color:#fff;border:none;padding:8px 10px;border-radius:6px;"><i class="fas fa-eye"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">104</td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">Double</td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">-</td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;"><span style="display:inline-block;padding:6px 10px;background:#e8fff0;color:#137a2a;border-radius:16px;font-weight:600;">Available</span></td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;"><button class="action-btn" style="background:#2b8cff;color:#fff;border:none;padding:8px 10px;border-radius:6px;"><i class="fas fa-user-plus"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td style="padding:12px;">105</td>
+                    <td style="padding:12px;">Single</td>
+                    <td style="padding:12px;">Amina Begum</td>
+                    <td style="padding:12px;"><span style="display:inline-block;padding:6px 10px;background:#ffdede;color:#c33;border-radius:16px;font-weight:600;">Occupied</span></td>
+                    <td style="padding:12px;"><button class="action-btn" style="background:#2b8cff;color:#fff;border:none;padding:8px 10px;border-radius:6px;"><i class="fas fa-eye"></i></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="notice" class="active">
+    <div class="card">
+      <h2><i class="fas fa-clipboard-list"></i> Hall Notice Board</h2>
+
+      <div class="notice-controls">
+        <div class="filter-options">
+          <button class="filter-btn active" data-filter="all">All Notices</button>
+          <button class="filter-btn" data-filter="important">Important</button>
+          <button class="filter-btn" data-filter="general">General</button>
+          <button class="filter-btn" data-filter="event">Events</button>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="noticeSearch" placeholder="Search notices...">
+          <i class="fas fa-search"></i>
+        </div>
+      </div>
+
+      <form id="noticeForm">
+        <h3>Post New Notice</h3>
+        <div class="form-group">
+          <label>Title:</label>
+          <input type="text" id="noticeTitle" required>
+        </div>
+        <div class="form-group">
+          <label>Category:</label>
+          <select id="noticeCategory" required>
+            <option value="">Select Category</option>
+            <option value="important">Important</option>
+            <option value="general">General</option>
+            <option value="event">Event</option>
+            <option value="maintenance">Maintenance</option>
+            <option value="academic">Academic</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Description:</label>
+          <textarea id="noticeDesc" rows="4" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Expiry Date (optional):</label>
+          <input type="date" id="noticeExpiry">
+        </div>
+        <button type="submit"><i class="fas fa-plus"></i> Post Notice</button>
+      </form>
+
+      <div id="noticeList">
+        <h3>Recent Notices <span class="notice-count">(6 notices)</span></h3>
+
+        <div class="notice-item important">
+          <div class="notice-header">
+            <h4>Internet Maintenance</h4>
+            <div class="notice-meta">
+              <span class="notice-category">Important</span>
+              <span class="notice-date">Posted: 12-10-2023</span>
+              <span class="notice-expiry">Expires: 15-10-2023</span>
+            </div>
+          </div>
+          <div class="notice-content">
+            <p>Internet maintenance scheduled for tomorrow from 10 PM to 2 AM. There might be disruptions in internet
+              service during this period.</p>
+          </div>
+          <div class="notice-actions">
+            <button class="action-btn view-btn"><i class="fas fa-eye"></i> View Details</button>
+            <button class="action-btn edit-btn"><i class="fas fa-edit"></i> Edit</button>
+            <button class="action-btn delete-btn"><i class="fas fa-trash"></i> Delete</button>
+          </div>
+        </div>
+
+        <div class="notice-item maintenance">
+          <div class="notice-header">
+            <h4>Water Supply Issue</h4>
+            <div class="notice-meta">
+              <span class="notice-category">Maintenance</span>
+              <span class="notice-date">Posted: 10-10-2023</span>
+              <span class="notice-expiry">Expires: 12-10-2023</span>
+            </div>
+          </div>
+          <div class="notice-content">
+            <p>There will be no water supply from 10 AM to 4 PM next Sunday due to pipeline maintenance work. Please
+              store water accordingly.</p>
+          </div>
+          <div class="notice-actions">
+            <button class="action-btn view-btn"><i class="fas fa-eye"></i> View Details</button>
+            <button class="action-btn edit-btn"><i class="fas fa-edit"></i> Edit</button>
+            <button class="action-btn delete-btn"><i class="fas fa-trash"></i> Delete</button>
+          </div>
+        </div>
+
+        <div class="notice-item event">
+          <div class="notice-header">
+            <h4>Cultural Night Event</h4>
+            <div class="notice-meta">
+              <span class="notice-category">Event</span>
+              <span class="notice-date">Posted: 08-10-2023</span>
+              <span class="notice-expiry">Expires: 26-10-2023</span>
+            </div>
+          </div>
+          <div class="notice-content">
+            <p>Join us for the annual Cultural Night on October 25th. There will be music, dance, and food stalls. All
+              residents are welcome!</p>
+          </div>
+          <div class="notice-actions">
+            <button class="action-btn view-btn"><i class="fas fa-eye"></i> View Details</button>
+            <button class="action-btn edit-btn"><i class="fas fa-edit"></i> Edit</button>
+            <button class="action-btn delete-btn"><i class="fas fa-trash"></i> Delete</button>
+          </div>
+        </div>
+
+        <div class="notice-item academic">
+          <div class="notice-header">
+            <h4>Midterm Exam Schedule</h4>
+            <div class="notice-meta">
+              <span class="notice-category">Academic</span>
+              <span class="notice-date">Posted: 05-10-2023</span>
+              <span class="notice-expiry">Expires: 30-10-2023</span>
+            </div>
+          </div>
+          <div class="notice-content">
+            <p>The midterm examination schedule has been posted on the university website. Please check your exam dates
+              and times.</p>
+          </div>
+          <div class="notice-actions">
+            <button class="action-btn view-btn"><i class="fas fa-eye"></i> View Details</button>
+            <button class="action-btn edit-btn"><i class="fas fa-edit"></i> Edit</button>
+            <button class="action-btn delete-btn"><i class="fas fa-trash"></i> Delete</button>
+          </div>
+        </div>
+
+        <div class="notice-item general">
+          <div class="notice-header">
+            <h4>Common Room Cleaning</h4>
+            <div class="notice-meta">
+              <span class="notice-category">General</span>
+              <span class="notice-date">Posted: 03-10-2023</span>
+              <span class="notice-expiry">Expires: 05-10-2023</span>
+            </div>
+          </div>
+          <div class="notice-content">
+            <p>The common room will be cleaned this Friday. Please remove all personal belongings by Thursday evening.
+            </p>
+          </div>
+          <div class="notice-actions">
+            <button class="action-btn view-btn"><i class="fas fa-eye"></i> View Details</button>
+            <button class="action-btn edit-btn"><i class="fas fa-edit"></i> Edit</button>
+            <button class="action-btn delete-btn"><i class="fas fa-trash"></i> Delete</button>
+          </div>
+        </div>
+
+        <div class="notice-item important">
+          <div class="notice-header">
+            <h4>Semester Break Notice</h4>
+            <div class="notice-meta">
+              <span class="notice-category">Important</span>
+              <span class="notice-date">Posted: 01-10-2023</span>
+              <span class="notice-expiry">Expires: 20-10-2023</span>
+            </div>
+          </div>
+          <div class="notice-content">
+            <p>Semester break begins from next week. All students must vacate rooms by 15th. Please complete the
+              checkout procedure at the hall office.</p>
+          </div>
+          <div class="notice-actions">
+            <button class="action-btn view-btn"><i class="fas fa-eye"></i> View Details</button>
+            <button class="action-btn edit-btn"><i class="fas fa-edit"></i> Edit</button>
+            <button class="action-btn delete-btn"><i class="fas fa-trash"></i> Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="booking" class="active">
+    <div class="card">
+      <h2><i class="fas fa-calendar-check"></i> Facility Booking</h2>
+
+      <div class="booking-container">
+        <div class="facility-selection">
+          <h3>Select a Facility</h3>
+          <div class="facility-cards">
+            <div class="facility-card" data-facility="study-room">
+              <div class="facility-icon">
+                <i class="fas fa-book"></i>
+              </div>
+              <h4>Study Room</h4>
+              <p>Quiet space for individual or group study</p>
+              <div class="facility-info">
+                <span><i class="fas fa-users"></i> Capacity: 20 people</span>
+                <span><i class="fas fa-clock"></i> 8 AM - 10 PM</span>
+              </div>
+            </div>
+
+            <div class="facility-card" data-facility="sports-ground">
+              <div class="facility-icon">
+                <i class="fas fa-futbol"></i>
+              </div>
+              <h4>Sports Ground</h4>
+              <p>Outdoor field for various sports activities</p>
+              <div class="facility-info">
+                <span><i class="fas fa-users"></i> Capacity: 40 people</span>
+                <span><i class="fas fa-clock"></i> 6 AM - 8 PM</span>
+              </div>
+            </div>
+
+            <div class="facility-card" data-facility="conference-room">
+              <div class="facility-icon">
+                <i class="fas fa-chalkboard"></i>
+              </div>
+              <h4>Conference Room</h4>
+              <p>Meeting space with presentation equipment</p>
+              <div class="facility-info">
+                <span><i class="fas fa-users"></i> Capacity: 30 people</span>
+                <span><i class="fas fa-clock"></i> 9 AM - 9 PM</span>
+              </div>
+            </div>
+
+            <div class="facility-card" data-facility="tv-room">
+              <div class="facility-icon">
+                <i class="fas fa-tv"></i>
+              </div>
+              <h4>TV Room</h4>
+              <p>Entertainment space with large screen TV</p>
+              <div class="facility-info">
+                <span><i class="fas fa-users"></i> Capacity: 15 people</span>
+                <span><i class="fas fa-clock"></i> 10 AM - 11 PM</span>
+              </div>
+            </div>
+
+            <div class="facility-card" data-facility="common-room">
+              <div class="facility-icon">
+                <i class="fas fa-couch"></i>
+              </div>
+              <h4>Common Room</h4>
+              <p>Relaxation area with comfortable seating</p>
+              <div class="facility-info">
+                <span><i class="fas fa-users"></i> Capacity: 25 people</span>
+                <span><i class="fas fa-clock"></i> 7 AM - 11 PM</span>
+              </div>
+            </div>
+
+            <div class="facility-card" data-facility="dining-hall">
+              <div class="facility-icon">
+                <i class="fas fa-utensils"></i>
+              </div>
+              <h4>Dining Hall</h4>
+              <p>Space for events and gatherings with catering</p>
+              <div class="facility-info">
+                <span><i class="fas fa-users"></i> Capacity: 100 people</span>
+                <span><i class="fas fa-clock"></i> 10 AM - 8 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-form-section">
+          <h3>Book Your Facility</h3>
+          <form id="bookingForm">
+            <div class="form-group">
+              <label>Select Facility:</label>
+              <select id="facilitySelect" required style="padding: 10px; font-size: 14px; border: 1px solid #ddd; border-radius: 4px; width: 100%;">
+                <option value="">-- Choose a Facility --</option>
+                <option value="study-room">Study Room</option>
+                <option value="sports-ground">Sports Ground</option>
+                <option value="conference-room">Conference Room</option>
+                <option value="tv-room">TV Room</option>
+                <option value="library">Library</option>
+                <option value="canteen">Canteen</option>
+                <option value="prayer-room">Prayer Room</option>
+                <option value="music-room">Music Room</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Student Name:</label>
+              <input type="text" id="bookingName" required>
+            </div>
+
+            <div class="form-group">
+              <label>Student ID:</label>
+              <input type="text" id="bookingId" required>
+            </div>
+
+            <div class="form-group">
+              <label>Date:</label>
+              <input type="date" id="bookingDate" required min="">
+            </div>
+
+            <div class="form-group">
+              <label>Time Slot:</label>
+              <select id="bookingTime" required>
+                <option value="">Select Time</option>
+                <option>8:00 AM - 10:00 AM</option>
+                <option>10:00 AM - 12:00 PM</option>
+                <option>12:00 PM - 2:00 PM</option>
+                <option>2:00 PM - 4:00 PM</option>
+                <option>4:00 PM - 6:00 PM</option>
+                <option>6:00 PM - 8:00 PM</option>
+                <option>8:00 PM - 10:00 PM</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Purpose of Booking:</label>
+              <textarea id="bookingPurpose" rows="3"
+                placeholder="Briefly describe the purpose of your booking..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Number of Participants:</label>
+              <input type="number" id="participants" min="1" value="1">
+            </div>
+
+            <button type="submit"><i class="fas fa-check"></i> Book Facility</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="booking-calendar">
+        <h3>Availability Calendar</h3>
+        <div class="calendar-navigation">
+          <button id="prevWeek"><i class="fas fa-chevron-left"></i></button>
+          <h4 id="calendarTitle">This Week</h4>
+          <button id="nextWeek"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div id="calendarView" class="calendar-view">
+          <!-- Calendar will be generated by JavaScript -->
+        </div>
+      </div>
+
+      <div id="bookingList">
+        <h3>My Bookings</h3>
+        <div class="bookings-filter">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+          <button class="filter-btn" data-filter="past">Past</button>
+        </div>
+
+        <div class="bookings-container">
+          <div class="booking-item upcoming">
+            <div class="booking-details">
+              <h4>Study Room</h4>
+              <div class="booking-meta">
+                <span><i class="fas fa-calendar"></i> 15-10-2023</span>
+                <span><i class="fas fa-clock"></i> 2:00 PM - 4:00 PM</span>
+                <span class="status confirmed">Confirmed</span>
+              </div>
+              <p>Group study session for midterm exams</p>
+            </div>
+            <div class="booking-actions">
+              <button class="action-btn view-btn"><i class="fas fa-eye"></i></button>
+              <button class="action-btn cancel-btn"><i class="fas fa-times"></i></button>
+            </div>
+          </div>
+
+          <div class="booking-item upcoming">
+            <div class="booking-details">
+              <h4>Sports Ground</h4>
+              <div class="booking-meta">
+                <span><i class="fas fa-calendar"></i> 18-10-2023</span>
+                <span><i class="fas fa-clock"></i> 4:00 PM - 6:00 PM</span>
+                <span class="status pending">Pending</span>
+              </div>
+              <p>Football practice with hall team</p>
+            </div>
+            <div class="booking-actions">
+              <button class="action-btn view-btn"><i class="fas fa-eye"></i></button>
+              <button class="action-btn cancel-btn"><i class="fas fa-times"></i></button>
+            </div>
+          </div>
+
+          <div class="booking-item past">
+            <div class="booking-details">
+              <h4>Conference Room</h4>
+              <div class="booking-meta">
+                <span><i class="fas fa-calendar"></i> 10-10-2023</span>
+                <span><i class="fas fa-clock"></i> 3:00 PM - 5:00 PM</span>
+                <span class="status completed">Completed</span>
+              </div>
+              <p>Student committee meeting</p>
+            </div>
+            <div class="booking-actions">
+              <button class="action-btn view-btn"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Meal Booking Section -->
+  <section id="meal">
+    <div class="card">
+      <h2><i class="fas fa-utensils"></i> Meal Booking</h2>
+      <p>Book your meals for the upcoming week. Orders must be placed by 8 PM for the next day.</p>
+
+      <h3>Today's Menu</h3>
+      <div class="meal-options">
+        <div class="meal-card">
+          <div class="meal-image"
+            style="background-image: url('images/vegge.png'); background-size: cover; background-position: center; height: 400px;">
+          </div>
+          <div class="meal-details">
+            <h4 class="meal-title">Regular Meal</h4>
+            <p class="meal-description">Rice, dal, vegetable, chicken curry, and salad</p>
+            <p class="meal-price">70 BDT</p>
+            <button class="meal-order-btn">Book Now</button>
+          </div>
+        </div>
+
+        <div class="meal-card">
+          <div class="meal-image"
+            style="background-image: url('images/special meal.jpeg'); background-size: cover; background-position: center; height: 400px;">
+          </div>
+          <div class="meal-details">
+            <h4 class="meal-title">Special Meal</h4>
+            <p class="meal-description">Rice, biryani, beef curry, vegetable, and dessert</p>
+            <p class="meal-price">120 BDT</p>
+            <button class="meal-order-btn">Book Now</button>
+          </div>
+        </div>
+
+        <div class="meal-card">
+          <div class="meal-image"
+            style="background-image: url('images/vegitable.jpeg'); background-size: cover; background-position: center; height: 400px;">
+          </div>
+          <div class="meal-details">
+            <h4 class="meal-title">Vegetarian Meal</h4>
+            <p class="meal-description">Rice, dal, mixed vegetables, paneer, and salad</p>
+            <p class="meal-price">60 BDT</p>
+            <button class="meal-order-btn">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <h3>My Meal Bookings</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Meal Type</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>15-10-2023</td>
+            <td>Regular Meal</td>
+            <td>Booked</td>
+            <td><button class="meal-order-btn">Cancel</button></td>
+          </tr>
+          <tr>
+            <td>16-10-2023</td>
+            <td>Special Meal</td>
+            <td>Booked</td>
+            <td><button class="meal-order-btn">Cancel</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- Event Management Section -->
+  <section id="events">
+    <div class="card">
+      <h2><i class="fas fa-calendar-alt"></i> Event Management</h2>
+      <p>Check upcoming hostel events and register for participation.</p>
+
+      <h3>Upcoming Events</h3>
+      <div class="event-list">
+
+        <!-- Cultural Night -->
+        <div class="event-card">
+          <img src="images/culturalnight.png" alt="Cultural Night" class="event-image">
+          <h4 class="event-title">Cultural Night</h4>
+          <p class="event-date"><strong>Date:</strong> 20-10-2023</p>
+          <p class="event-description">An evening of music, dance, and cultural performances.</p>
+          <button class="event-register-btn">Register</button>
+        </div>
+
+        <!-- Sports Day -->
+        <div class="event-card">
+          <img src="images/sport.png" alt="Sports Day" class="event-image">
+          <h4 class="event-title">Sports Day</h4>
+          <p class="event-date"><strong>Date:</strong> 25-10-2023</p>
+          <p class="event-description">Join us for a day full of exciting sports activities.</p>
+          <button class="event-register-btn">Register</button>
+        </div>
+
+        <!-- Debate Competition -->
+        <div class="event-card">
+          <img src="images/debate.png" alt="Debate Competition" class="event-image">
+          <h4 class="event-title">Debate Competition</h4>
+          <p class="event-date"><strong>Date:</strong> 28-10-2023</p>
+          <p class="event-description">Participate in the inter-hostel debate competition.</p>
+          <button class="event-register-btn">Register</button>
+        </div>
+
+      </div>
+
+      <h3>My Registrations</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cultural Night</td>
+            <td>20-10-2023</td>
+            <td>Registered</td>
+            <td><button class="event-cancel-btn">Cancel</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <!-- Complaint Box Section -->
+  <section id="complaint">
+    <div class="card">
+      <h2><i class="fas fa-exclamation-circle"></i> Complaint Box</h2>
+      <p>Submit your complaints regarding hostel facilities or management. You can also track the status of your
+        submitted
+        complaints.</p>
+
+      <!-- Complaint Form -->
+      <h3>Submit a Complaint</h3>
+      <form id="complaintForm" class="complaint-form">
+        <div class="form-group">
+          <label for="studentNameComplaint">Student Name:</label>
+          <input type="text" id="studentNameComplaint" name="studentNameComplaint" placeholder="Enter your name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="studentIdComplaint">Student ID:</label>
+          <input type="text" id="studentIdComplaint" name="studentIdComplaint" placeholder="Enter your Student ID"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="complaintTitle">Complaint Type:</label>
+          <select id="complaintTitle" name="complaintTitle" required>
+            <option value="">Select a Complaint</option>
+            <option value="food-quality">Food Quality</option>
+            <option value="price">Price</option>
+            <option value="electrical-problem">Electrical Problem</option>
+            <option value="plumbing-issue">Plumbing Issue</option>
+            <option value="wifi-internet">WiFi / Internet</option>
+            <option value="reading-room-noise">Reading Room Noise</option>
+            <option value="security-concern">Security Concern</option>
+            <option value="cleanliness">Cleanliness / Hygiene</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="complaintDescription">Description:</label>
+          <textarea id="complaintDescription" name="complaintDescription" rows="4" placeholder="Describe your issue"
+            required></textarea>
+        </div>
+
+        <button type="submit" class="complaint-submit-btn"><i class="fas fa-paper-plane"></i> Submit Complaint</button>
+      </form>
+
+      <!-- Complaint List -->
+      <h3>My Complaints</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Student ID</th>
+            <th>Complaint Type</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="complaintList">
+          <!-- Example Row -->
+          <tr>
+            <td>Rahim Ahmed</td>
+            <td>JU12345</td>
+            <td>WiFi / Internet</td>
+            <td>Internet not working in Block A since last night.</td>
+            <td>Pending</td>
+            <td><button class="complaint-cancel-btn">Cancel</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section id="emergency">
+    <div class="card">
+      <h2><i class="fas fa-ambulance"></i> Emergency Information</h2>
+      <p>Important contacts and resources in case of emergencies.</p>
+  
+      <!-- Emergency Contacts -->
+      <div class="emergency-cards">
+        <div class="emergency-card">
+          <h3>Hostel Warden</h3>
+          <p><strong>Phone:</strong> +880 1234-567890</p>
+          <p><strong>Email:</strong> warden@hostel.com</p>
+        </div>
+  
+        <div class="emergency-card">
+          <h3>Security Office</h3>
+          <p><strong>Phone:</strong> +880 9876-543210</p>
+          <p><strong>Available:</strong> 24/7</p>
+        </div>
+  
+        <div class="emergency-card">
+          <h3>Nearby Hospital</h3>
+          <p><strong>Name:</strong> City General Hospital</p>
+          <p><strong>Phone:</strong> +880 1122-334455</p>
+        </div>
+  
+        <div class="emergency-card">
+          <h3>Fire Service</h3>
+          <p><strong>Phone:</strong> 199</p>
+          <p><strong>Location:</strong> Central Fire Station</p>
+        </div>
+  
+        <div class="emergency-card">
+          <h3>Police Station</h3>
+          <p><strong>Phone:</strong> 999</p>
+          <p><strong>Location:</strong> City Police Headquarters</p>
+        </div>
+  
+        <div class="emergency-card">
+          <h3>Ambulance Service</h3>
+          <p><strong>Phone:</strong> +880 1555-667788</p>
+          <p><strong>Available:</strong> 24/7 Emergency Pickup</p>
+        </div>
+  
+        <div class="emergency-card">
+          <h3>Power Department</h3>
+          <p><strong>Phone:</strong> +880 1888-222333</p>
+          <p><strong>Issue:</strong> Electrical outage & repairs</p>
+        </div>
+  
+        <div class="emergency-card">
+          <h3>Counseling Service</h3>
+          <p><strong>Phone:</strong> +880 1777-445566</p>
+          <p><strong>Email:</strong> support@hostel.com</p>
+        </div>
+      </div>
+  
+      <!-- Safety Advice -->
+      <div class="safety-advice">
+        <h3>What To Do in Emergencies</h3>
+        <ul>
+          <li>Stay calm and do not panic.</li>
+          <li>Call the nearest emergency number immediately.</li>
+          <li>Inform the hostel warden or security office without delay.</li>
+          <li>For fire: Use nearest extinguisher & evacuate safely.</li>
+          <li>For medical issues: Call ambulance and provide first aid if possible.</li>
+          <li>Keep your ID card with you during all emergencies.</li>
+          <li>Do not spread rumors; wait for official instructions.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section id="admin">
+     <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h1>
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div>
+                    <h3>Admin User</h3>
+                    <p>Hall Administrator</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3>450</h3>
+                <p>Total Students</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-bed"></i>
+                <h3>160</h3>
+                <p>Total Rooms</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-door-open"></i>
+                <h3>40</h3>
+                <p>Empty Rooms</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-tasks"></i>
+                <h3>12</h3>
+                <p>Pending Complaints</p>
+            </div>
+        </div>
+        
+        <div class="dashboard-content">
+            <div class="left-column">
+                <div class="card">
+                    <h2><i class="fas fa-chart-line"></i> Occupancy Statistics</h2>
+                    <div class="chart-container">
+                        Room Occupancy Chart (75% Occupied)
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2><i class="fas fa-history"></i> Recent Activities</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Activity</th>
+                                <th>User</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>14-10-2023 10:23</td>
+                                <td>New complaint submitted</td>
+                                <td>Rahim (ID: 2019-1-60-100)</td>
+                            </tr>
+                            <tr>
+                                <td>14-10-2023 09:45</td>
+                                <td>Room allocation changed</td>
+                                <td>Admin</td>
+                            </tr>
+                            <tr>
+                                <td>13-10-2023 16:30</td>
+                                <td>New notice posted</td>
+                                <td>Provost</td>
+                            </tr>
+                            <tr>
+                                <td>13-10-2023 14:15</td>
+                                <td>Meal booking updated</td>
+                                <td>Karim (ID: 2020-1-50-075)</td>
+                            </tr>
+                            <tr>
+                                <td>12-10-2023 11:20</td>
+                                <td>Facility booking approved</td>
+                                <td>Admin</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="right-column">
+                <div class="card">
+                    <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                    <div class="quick-actions">
+                        <button class="action-btn"><i class="fas fa-plus"></i> Add Notice</button>
+                        <button class="action-btn"><i class="fas fa-bed"></i> Manage Rooms</button>
+                        <button class="action-btn"><i class="fas fa-utensils"></i> Manage Meals</button>
+                        <button class="action-btn"><i class="fas fa-calendar"></i> Add Event</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2><i class="fas fa-bell"></i> Notifications</h2>
+                    <ul class="notification-list">
+                        <li>
+                            <div class="notification-icon icon-warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Maintenance Required</h4>
+                                <p>Water leakage reported in room 205</p>
+                            </div>
+                            <div class="notification-time">2h ago</div>
+                        </li>
+                        <li>
+                            <div class="notification-icon icon-success">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Payment Received</h4>
+                                <p>15 students paid hall fees</p>
+                            </div>
+                            <div class="notification-time">5h ago</div>
+                        </li>
+                        <li>
+                            <div class="notification-icon icon-info">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>New Registration</h4>
+                                <p>3 new students registered today</p>
+                            </div>
+                            <div class="notification-time">1d ago</div>
+                        </li>
+                        <li>
+                            <div class="notification-icon icon-warning">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Room Vacancy</h4>
+                                <p>5 rooms will be vacant next week</p>
+                            </div>
+                            <div class="notification-time">1d ago</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <script src="js/index.js"></script>
+</body>
+
+</html>
